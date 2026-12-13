@@ -16,12 +16,17 @@ numerals, and SAR currency formatting.
 
 ## Install
 
+Not published to npm yet. Clone and build it locally:
+
 ```bash
-npm install saudi-utils
+git clone https://github.com/9bzero/saudi-utils.git
+cd saudi-utils
+npm install
+npm run build
 ```
 
 Requires Node.js ≥ 18 or a modern browser (for `Intl` with the
-`islamic-umalqura` calendar). Ships ESM with TypeScript declarations.
+`islamic-umalqura` calendar). Builds ESM with TypeScript declarations.
 
 ## Usage
 
