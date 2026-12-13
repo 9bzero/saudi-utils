@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>saudi-utils — Playground</title>
+    <meta
+      name="description"
+      content="تجربة مباشرة لمكتبة saudi-utils: تنسيق والتحقق الصيغي من الآيبان والجوال والسجل التجاري والرقم الضريبي والتاريخ الهجري والعملة."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f7f5;
+        --card: #ffffff;
+        --text: #1a1d1a;
+        --muted: #5c665c;
+        --border: #e2e5e0;
+        --accent: #0b6e4f;
+        --bad: #b3261e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121412;
+          --card: #1c1f1c;
+          --text: #ecefec;
+          --muted: #a3ada3;
+          --border: #2c302c;
+          --accent: #4cc38a;
+          --bad: #ff8a80;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.7;
+      }
+      main { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
+      h1 { font-size: 2rem; margin: 0 0 4px; }
+      h1 code { color: var(--accent); }
+      .sub { color: var(--muted); margin: 0 0 8px; }
+      .note {
+        border: 1px solid var(--border);
+        border-inline-start: 4px solid var(--accent);
+        background: var(--card);
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin: 20px 0 28px;
+        font-size: 0.95rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .card h2 { font-size: 1.05rem; margin: 0 0 10px; }
+      label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text);
+        font-size: 1rem;
+      }
+      input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .ltr { direction: ltr; text-align: left; }
+      .out { margin-top: 10px; font-size: 0.95rem; min-height: 1.7em; word-break: break-word; }
+      .out code { font-family: ui-monospace, Consolas, monospace; }
+      .ok { color: var(--accent); font-weight: 600; }
+      .bad { color: var(--bad); font-weight: 600; }
+      footer { color: var(--muted); font-size: 0.9rem; margin-top: 32px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1><code>saudi-utils</code> playground</h1>
+      <p class="sub">
+        مكتبة TypeScript بدون أي اعتماديات لتنسيق الصيغ السعودية الشائعة والتحقق منها.
+      </p>
+      <div class="note">
+        <strong>تنبيه:</strong> كل التحققات هنا <strong>صيغية فقط</strong> (شكل الرقم،
+        وmod-97 للآيبان). لا تعني أن الحساب أو الرقم أو السجل موجود أو فعّال،
+        ولا يوجد أي اتصال بالشبكة — كل شيء يعمل في متصفحك ولا تُجمع أي بيانات.
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>الآيبان السعودي (IBAN)</h2>
+          <label for="iban">جرّب تغيير رقم واحد ولاحظ فشل mod-97</label>
+          <input id="iban" class="ltr" value="SA03 8000 0000 6080 1016 7519" autocomplete="off" />
+          <div class="out" id="iban-out"></div>
+        </section>
+
+        <section class="card">
+          <h2>رقم الجوال السعودي</h2>
+          <label for="phone">05… أو +9665… أو بأرقام عربية ٠٥٥…</label>
+          <input id="phone" class="ltr" value="055 123 4567" autocomplete="off" />
+          <div class="out" id="phone-out"></div>
+        </section>
+
+        <section class="card">
+          <h2>السجل التجاري (صيغة فقط)</h2>
+          <label for="cr">10 أرقام — بدون تحقق رسمي</label>
+          <input id="cr" class="ltr" value="1010123456" autocomplete="off" />
+          <div class="out" id="cr-out"></div>
+        </section>
+
+        <section class="card">
+          <h2>الرقم الضريبي VAT (صيغة فقط)</h2>
+          <label for="vat">15 رقمًا يبدأ وينتهي بـ 3</label>
+          <input id="vat" class="ltr" value="310122393500003" autocomplete="off" />
+          <div class="out" id="vat-out"></div>
+        </section>
+
+        <section class="card">
+          <h2>الأرقام العربية / الغربية</h2>
+          <label for="numerals">اكتب بأي نظام أرقام</label>
+          <input id="numerals" value="٠٥٥١٢٣٤٥٦٧" autocomplete="off" />
+          <div class="out" id="numerals-out"></div>
+        </section>
+
+        <section class="card">
+          <h2>التاريخ الهجري (أم القرى) والعملة</h2>
+          <label for="amount">المبلغ بالريال — والتاريخ هو اليوم بتوقيت الرياض</label>
+          <input id="amount" class="ltr" type="number" value="1234.5" step="any" />
+          <div class="out" id="hijri-out"></div>
+          <div class="out" id="sar-out"></div>
+        </section>
+      </div>
+
+      <footer>
+        الأمثلة الافتراضية أرقام توضيحية للصيغة فقط. التحقق الرسمي يكون عبر
+        الجهات المختصة (البنك، وزارة التجارة، هيئة الزكاة والضريبة والجمارك).
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

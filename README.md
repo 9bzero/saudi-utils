@@ -1,0 +1,122 @@
+# saudi-utils
+
+Zero-dependency TypeScript utilities for the Saudi formats every local
+product ends up re-implementing: IBAN, mobile numbers, Commercial
+Registration and VAT number shapes, Hijri (Umm al-Qura) dates, Arabic
+numerals, and SAR currency formatting.
+
+مكتبة TypeScript بدون أي اعتماديات لتنسيق الصيغ السعودية الشائعة والتحقق الصيغي منها.
+
+> **Format checks only.** These functions check publicly documented
+> shapes — plus the ISO 13616 mod-97 checksum for IBAN. A passing result
+> means "shaped correctly", never "this account / number / registration
+> exists or is active". Official verification belongs to the bank, the
+> Ministry of Commerce, and ZATCA. The library makes no network calls
+> and collects no data.
+
+## Install
+
+```bash
+npm install saudi-utils
+```
+
+Requires Node.js ≥ 18 or a modern browser (for `Intl` with the
+`islamic-umalqura` calendar). Ships ESM with TypeScript declarations.
+
+## Usage
+
+```ts
+import {
+  isValidSaudiIban,
+  parseSaudiIban,
+  normalizeSaudiMobile,
+  formatSaudiMobile,
+  isValidSaudiCrFormat,
+  isValidSaudiVatFormat,
+  formatHijriDate,
+  toWesternDigits,
+  formatSar,
+} from "saudi-utils";
+
+// IBAN — shape + mod-97 checksum, grouping, bank code
+isValidSaudiIban("SA03 8000 0000 6080 1016 7519"); // true
+isValidSaudiIban("SA0380000000608010167518"); // false (checksum)
+parseSaudiIban("SA0380000000608010167519")?.bankCode; // "80"
+
+// Mobile — accepts 05…, +9665…, 009665…, spaces, Arabic digits
+normalizeSaudiMobile("٠٥٥ ١٢٣ ٤٥٦٧"); // "+966551234567"
+formatSaudiMobile("0551234567", "national"); // "055 123 4567"
+
+// CR / VAT — shape only, see the note above
+isValidSaudiCrFormat("1010123456"); // true (10 digits)
+isValidSaudiVatFormat("310122393500003"); // true (15 digits, starts/ends with 3)
+
+// Hijri date (Umm al-Qura, via Intl)
+formatHijriDate(new Date(), { timeZone: "Asia/Riyadh" }); // "٤ رجب ١٤٤٨ هـ"
+formatHijriDate(new Date(), { locale: "en-SA" }); // "4 Rajab 1448 AH"
+
+// Numerals & currency
+toWesternDigits("٠٥٥١٢٣٤٥٦٧"); // "0551234567"
+formatSar(1234.5); // "١٬٢٣٤٫٥٠ ر.س."
+formatSar(1234.5, { locale: "en-SA" }); // "SAR 1,234.50"
+```
+
+Validators return `boolean`; normalisers/formatters return `null` for
+invalid input instead of throwing or silently "fixing" a mistyped value.
+`formatSar` and the Hijri functions throw `RangeError` on non-finite
+amounts / invalid dates, matching `Intl` behaviour.
+
+## API
+
+| Function | Returns | Notes |
+| --- | --- | --- |
+| `isValidSaudiIban(input)` | `boolean` | `SA` + 22 digits, mod-97 = 1 |
+| `normalizeSaudiIban(input)` | `string \| null` | Compact form if the shape matches (checksum not required) |
+| `formatSaudiIban(input)` | `string \| null` | Groups of four; `null` unless fully valid |
+| `parseSaudiIban(input)` | `SaudiIbanParts \| null` | `checkDigits`, `bankCode` (2 digits), `accountNumber` (18 digits) |
+| `getSaudiIbanBankCode(input)` | `string \| null` | Bank code only; no bank-name registry is bundled |
+| `isValidSaudiMobile(input)` | `boolean` | `05…` / `5…` / `9665…` / `+9665…` / `009665…` |
+| `normalizeSaudiMobile(input)` | `string \| null` | E.164, e.g. `+966551234567` |
+| `parseSaudiMobile(input)` | `SaudiMobileParts \| null` | Country code, subscriber, E.164, national |
+| `formatSaudiMobile(input, style?)` | `string \| null` | `"e164"` (default), `"international"`, `"national"` |
+| `isValidSaudiCrFormat(input)` | `boolean` | Exactly 10 digits, first ≠ 0. Shape only |
+| `normalizeSaudiCr(input)` | `string \| null` | The 10 digits |
+| `isValidSaudiVatFormat(input)` | `boolean` | 15 digits, starts and ends with `3`. Shape only |
+| `normalizeSaudiVat(input)` | `string \| null` | The 15 digits |
+| `toHijriParts(date, options?)` | `HijriDateParts` | `{ day, month, year, monthName }`, Umm al-Qura |
+| `formatHijriDate(date, options?)` | `string` | `ar-SA` long form by default; `locale`, `timeZone`, `dateStyle` options |
+| `toWesternDigits(input)` | `string` | ٠-٩ and ۰-۹ → 0-9 |
+| `toEasternArabicDigits(input)` | `string` | 0-9 → ٠-٩ |
+| `hasArabicDigits(input)` | `boolean` | Any Eastern/Extended Arabic digit present |
+| `formatSar(amount, options?)` | `string` | `ar-SA` by default; `locale`, `decimals` options |
+
+### Honest limits
+
+- **CR numbers:** leading digits historically reflect the issuing
+  region/branch (many Riyadh registrations start 10/11/12; other
+  regions differ), so no prefix is enforced. There is no public
+  checksum to verify.
+- **VAT numbers:** only the published 15-digit, starts-and-ends-with-3
+  shape is checked.
+- **Mobile numbers:** operator allocation and whether a number is in
+  service are not checked.
+- **Hijri dates:** calculated Umm al-Qura calendar via `Intl`;
+  official month-start announcements can differ. Pass `timeZone`
+  (e.g. `"Asia/Riyadh"`) so servers in other zones agree on the day.
+
+## Playground
+
+A small Vite page exercising every function in the browser — nothing
+leaves the device:
+
+```bash
+npm install
+npm run dev          # playground
+npm test             # vitest suite
+npm run build        # library → dist/ (ESM + .d.ts)
+npm run build:playground
+```
+
+## License
+
+[MIT](LICENSE)
