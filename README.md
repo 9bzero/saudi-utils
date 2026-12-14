@@ -106,6 +106,14 @@ amounts / invalid dates, matching `Intl` behaviour.
 | `toEasternArabicDigits(input)` | `string` | 0-9 → ٠-٩ |
 | `hasArabicDigits(input)` | `boolean` | Any Eastern/Extended Arabic digit present |
 | `formatSar(amount, options?)` | `string` | `ar-SA` by default; `locale`, `decimals` options |
+| `normalizeArabicText(input, options?)` | `string` | Diacritics/tatweel stripped, alef/ى folded, digits westernised (all configurable) |
+| `normalizeArabicForSearch(input)` | `string` | Aggressive matching key (also ة→ه, hamza carriers) — never for display |
+| `stripArabicDiacritics` / `removeTatweel` | `string` | The individual steps |
+| `isPredominantlyArabic(input)` | `boolean` | Letter-count heuristic, not language identification |
+
+Arabic normalisation is deterministic local string processing — useful
+as a search/dedup key or preprocessing before embeddings/LLM prompts.
+It is lossy by design: keep the original text for display.
 
 ### Honest limits
 

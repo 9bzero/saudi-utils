@@ -54,3 +54,12 @@ export {
 } from "./hijri.js";
 
 export { formatSar, type FormatSarOptions } from "./currency.js";
+
+export {
+  normalizeArabicText,
+  normalizeArabicForSearch,
+  stripArabicDiacritics,
+  removeTatweel,
+  isPredominantlyArabic,
+  type NormalizeArabicOptions,
+} from "./arabic-text.js";

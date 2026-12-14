@@ -7,6 +7,15 @@ follow [Semantic Versioning](https://semver.org).
 ## [Unreleased]
 
 ### Added
+- Arabic text normalisation utilities (`src/arabic-text.ts`):
+  `normalizeArabicText` (diacritics/tatweel stripping, alef and
+  alef-maksura folding, optional teh-marbuta/hamza-carrier folding,
+  digit-system conversion, NFKC presentation-form folding),
+  `normalizeArabicForSearch` aggressive matching preset,
+  `stripArabicDiacritics`, `removeTatweel`, and the letter-count
+  heuristic `isPredominantlyArabic`. Deterministic local processing
+  for search/dedup keys and pre-embedding/LLM preprocessing — no
+  model, no network; lossy by design, keep originals for display.
 - Saudi national identity / iqama number format checks:
   `isValidSaudiId`, `classifySaudiId` (`"citizen"` for a leading `1`,
   `"resident"` for a leading `2`, otherwise `null`), and
