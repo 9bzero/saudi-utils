@@ -1,7 +1,7 @@
 {
   "name": "saudi-utils",
   "version": "0.1.0",
-  "description": "Zero-dependency TypeScript utilities for Saudi format validation and formatting: IBAN, mobile numbers, CR/VAT number formats, Hijri dates, Arabic numerals, and SAR currency.",
+  "description": "Zero-dependency TypeScript utilities for Saudi format validation and formatting: IBAN, mobile numbers, national identity/iqama, CR/VAT number formats, Hijri dates, Arabic numerals, and SAR currency.",
   "type": "module",
   "license": "MIT",
   "author": "9bzero",
@@ -17,7 +17,10 @@
     "sar",
     "validation",
     "formatting",
-    "typescript"
+    "typescript",
+    "identity",
+    "iqama",
+    "national-id"
   ],
   "engines": {
     "node": ">=18"
@@ -37,7 +40,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

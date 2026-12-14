@@ -1,8 +1,10 @@
 # saudi-utils
 
+[![CI](https://github.com/9bzero/saudi-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/9bzero/saudi-utils/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/9bzero/saudi-utils)](https://github.com/9bzero/saudi-utils/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Zero-dependency TypeScript utilities for the Saudi formats every local
-product ends up re-implementing: IBAN, mobile numbers, Commercial
-Registration and VAT number shapes, Hijri (Umm al-Qura) dates, Arabic
+product ends up re-implementing: IBAN, mobile numbers, national identity /
+iqama, Commercial Registration and VAT number shapes, Hijri (Umm al-Qura) dates, Arabic
 numerals, and SAR currency formatting.
 
 مكتبة TypeScript بدون أي اعتماديات لتنسيق الصيغ السعودية الشائعة والتحقق الصيغي منها.
@@ -36,6 +38,8 @@ import {
   parseSaudiIban,
   normalizeSaudiMobile,
   formatSaudiMobile,
+  isValidSaudiId,
+  classifySaudiId,
   isValidSaudiCrFormat,
   isValidSaudiVatFormat,
   formatHijriDate,
@@ -51,6 +55,11 @@ parseSaudiIban("SA0380000000608010167519")?.bankCode; // "80"
 // Mobile — accepts 05…, +9665…, 009665…, spaces, Arabic digits
 normalizeSaudiMobile("٠٥٥ ١٢٣ ٤٥٦٧"); // "+966551234567"
 formatSaudiMobile("0551234567", "national"); // "055 123 4567"
+
+// Identity / iqama — shape only, see the note above
+isValidSaudiId("1012345678"); // true (citizen shape, starts with 1)
+classifySaudiId("٢٠١٢٣٤٥٦٧٨"); // "resident" (iqama shape, starts with 2)
+classifySaudiId("3012345678"); // null
 
 // CR / VAT — shape only, see the note above
 isValidSaudiCrFormat("1010123456"); // true (10 digits)
@@ -84,6 +93,9 @@ amounts / invalid dates, matching `Intl` behaviour.
 | `normalizeSaudiMobile(input)` | `string \| null` | E.164, e.g. `+966551234567` |
 | `parseSaudiMobile(input)` | `SaudiMobileParts \| null` | Country code, subscriber, E.164, national |
 | `formatSaudiMobile(input, style?)` | `string \| null` | `"e164"` (default), `"international"`, `"national"` |
+| `isValidSaudiId(input)` | `boolean` | 10 digits starting with `1` (citizen) or `2` (resident/iqama). Shape only |
+| `classifySaudiId(input)` | `"citizen" \| "resident" \| null` | By first digit; `null` if misshapen. Shape only |
+| `normalizeSaudiId(input)` | `string \| null` | The 10 digits (Arabic digits/spaces/hyphens normalised) |
 | `isValidSaudiCrFormat(input)` | `boolean` | Exactly 10 digits, first ≠ 0. Shape only |
 | `normalizeSaudiCr(input)` | `string \| null` | The 10 digits |
 | `isValidSaudiVatFormat(input)` | `boolean` | 15 digits, starts and ends with `3`. Shape only |
@@ -97,6 +109,10 @@ amounts / invalid dates, matching `Intl` behaviour.
 
 ### Honest limits
 
+- **Identity / iqama numbers:** only the 10-digit shape and the
+  leading `1` (citizen) / `2` (resident) convention are checked; no
+  checksum is verified, and a passing result does not prove the
+  number was issued, is active, or belongs to a particular person.
 - **CR numbers:** leading digits historically reflect the issuing
   region/branch (many Riyadh registrations start 10/11/12; other
   regions differ), so no prefix is enforced. There is no public
@@ -112,7 +128,8 @@ amounts / invalid dates, matching `Intl` behaviour.
 ## Playground
 
 A small Vite page exercising every function in the browser — nothing
-leaves the device:
+leaves the device. Live at https://9bzero.github.io/saudi-utils/ or run
+it locally:
 
 ```bash
 npm install

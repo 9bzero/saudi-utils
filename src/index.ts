@@ -33,6 +33,13 @@ export {
 } from "./phone.js";
 
 export {
+  isValidSaudiId,
+  classifySaudiId,
+  normalizeSaudiId,
+  type SaudiIdKind,
+} from "./identity.js";
+
+export {
   isValidSaudiCrFormat,
   normalizeSaudiCr,
   isValidSaudiVatFormat,
