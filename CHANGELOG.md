@@ -7,6 +7,10 @@ follow [Semantic Versioning](https://semver.org).
 ## [Unreleased]
 
 ### Added
+
+- Community and package metadata: contribution and security guides, issue and pull-request templates, README badges, related-tool links, and npm-ready repository metadata.
+
+### Added
 - Arabic text normalisation utilities (`src/arabic-text.ts`):
   `normalizeArabicText` (diacritics/tatweel stripping, alef and
   alef-maksura folding, optional teh-marbuta/hamza-carrier folding,
