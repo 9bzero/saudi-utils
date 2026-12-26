@@ -4,6 +4,10 @@ import {
   formatSaudiMobile,
   isValidSaudiCrFormat,
   isValidSaudiVatFormat,
+  maskSaudiIban,
+  validateSaudiIbanDetailed,
+  validateSaudiIdDetailed,
+  validateSaudiShortAddressDetailed,
   normalizeSaudiMobile,
   parseSaudiIban,
   toEasternArabicDigits,
@@ -30,12 +34,13 @@ function verdict(ok: boolean, okText: string, badText: string): string {
 }
 
 bind("iban", (value) => {
+  const detailed = validateSaudiIbanDetailed(value);
   const parts = parseSaudiIban(value);
   el("iban-out").innerHTML = parts
     ? `${verdict(true, "صيغة صحيحة وmod-97 سليم", "")}<br>
        <code dir="ltr">${parts.formatted}</code><br>
-       رمز البنك: <code>${parts.bankCode}</code> · رقم الحساب: <code dir="ltr">${parts.accountNumber}</code>`
-    : verdict(false, "", "ليس آيبانًا سعوديًا صحيح الصيغة/المجموع الاختباري");
+       رمز البنك: <code>${parts.bankCode}</code> · مقنّع: <code dir="ltr">${maskSaudiIban(value)}</code>`
+    : verdict(false, "", detailed.valid ? "" : detailed.message);
 });
 
 bind("phone", (value) => {
@@ -81,4 +86,18 @@ bind("amount", (value) => {
   el("sar-out").innerHTML = Number.isFinite(amount)
     ? `${formatSar(amount)}<br><span dir="ltr">${formatSar(amount, { locale: "en-SA" })}</span>`
     : verdict(false, "", "أدخل مبلغًا رقميًا");
+});
+
+bind("identity", (value) => {
+  const detailed = validateSaudiIdDetailed(value);
+  el("identity-out").innerHTML = detailed.valid
+    ? verdict(true, detailed.value.kind === "citizen" ? "شكل هوية وطنية (يبدأ بـ1) — صيغة فقط" : "شكل إقامة (يبدأ بـ2) — صيغة فقط", "")
+    : verdict(false, "", detailed.message);
+});
+
+bind("short-address", (value) => {
+  const detailed = validateSaudiShortAddressDetailed(value);
+  el("short-address-out").innerHTML = detailed.valid
+    ? `${verdict(true, "شكل عنوان مختصر صحيح — ليس تحققًا من التسجيل", "")}<br><code dir="ltr">${detailed.value}</code>`
+    : verdict(false, "", detailed.message);
 });

@@ -1,0 +1,603 @@
+{
+  "description": "Synthetic labeled corpus for saudi-utils detailed validators. Inputs are illustrative shapes, not real identifiers. Each case lists the validator, input, expected validity and, for failures, the expected error code.",
+  "cases": [
+    {
+      "validator": "iban",
+      "input": "SA0380000000608010167519",
+      "valid": true
+    },
+    {
+      "validator": "iban",
+      "input": "SA03 8000 0000 6080 1016 7519",
+      "valid": true
+    },
+    {
+      "validator": "iban",
+      "input": "sa0380000000608010167519",
+      "valid": true
+    },
+    {
+      "validator": "iban",
+      "input": "SA٠٣٨٠٠٠٠٠٠٠٦٠٨٠١٠١٦٧٥١٩",
+      "valid": true
+    },
+    {
+      "validator": "iban",
+      "input": "SA03-8000-0000-6080-1016-7519",
+      "valid": true
+    },
+    {
+      "validator": "iban",
+      "input": "SA0380100000608010167519",
+      "valid": false,
+      "code": "invalid-checksum"
+    },
+    {
+      "validator": "iban",
+      "input": "SA0380000100608010167519",
+      "valid": false,
+      "code": "invalid-checksum"
+    },
+    {
+      "validator": "iban",
+      "input": "SA0380000000708010167519",
+      "valid": false,
+      "code": "invalid-checksum"
+    },
+    {
+      "validator": "iban",
+      "input": "SA0380000000608110167519",
+      "valid": false,
+      "code": "invalid-checksum"
+    },
+    {
+      "validator": "iban",
+      "input": "SA0380000000608010267519",
+      "valid": false,
+      "code": "invalid-checksum"
+    },
+    {
+      "validator": "iban",
+      "input": "SA0380000000608010167619",
+      "valid": false,
+      "code": "invalid-checksum"
+    },
+    {
+      "validator": "iban",
+      "input": "AE0380000000608010167519",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "iban",
+      "input": "SA038000",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "iban",
+      "input": "SA03800000006080101675199",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "iban",
+      "input": "",
+      "valid": false,
+      "code": "empty"
+    },
+    {
+      "validator": "iban",
+      "input": "SA03 8000!",
+      "valid": false,
+      "code": "invalid-characters"
+    },
+    {
+      "validator": "iban",
+      "input": "SA03ABCD0000608010167519",
+      "valid": false,
+      "code": "invalid-characters"
+    },
+    {
+      "validator": "mobile",
+      "input": "0551234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "+966551234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "00966551234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "966551234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "551234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "055 123 4567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "٠٥٥١٢٣٤٥٦٧",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "+966 55 123 4567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0501234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0598765432",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0112345678",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "mobile",
+      "input": "+971551234567",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "mobile",
+      "input": "055123",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "mobile",
+      "input": "05512345678",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "mobile",
+      "input": "05abcdefg",
+      "valid": false,
+      "code": "invalid-characters"
+    },
+    {
+      "validator": "mobile",
+      "input": "",
+      "valid": false,
+      "code": "empty"
+    },
+    {
+      "validator": "id",
+      "input": "1012345678",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "2012345678",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "١٠١٢٣٤٥٦٧٨",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "1 0123 4567 8",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "2999999999",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "1000000000",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "3012345678",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "id",
+      "input": "0012345678",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "id",
+      "input": "101234567",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "id",
+      "input": "10123456789",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "id",
+      "input": "10123abc78",
+      "valid": false,
+      "code": "invalid-characters"
+    },
+    {
+      "validator": "id",
+      "input": "",
+      "valid": false,
+      "code": "empty"
+    },
+    {
+      "validator": "cr",
+      "input": "1010123456",
+      "valid": true
+    },
+    {
+      "validator": "cr",
+      "input": "2020202020",
+      "valid": true
+    },
+    {
+      "validator": "cr",
+      "input": "9999999999",
+      "valid": true
+    },
+    {
+      "validator": "cr",
+      "input": "١٠١٠١٢٣٤٥٦",
+      "valid": true
+    },
+    {
+      "validator": "cr",
+      "input": "1010 1234 56",
+      "valid": true
+    },
+    {
+      "validator": "cr",
+      "input": "0123456789",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "cr",
+      "input": "101012345",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "cr",
+      "input": "10101234567",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "cr",
+      "input": "1010abc456",
+      "valid": false,
+      "code": "invalid-characters"
+    },
+    {
+      "validator": "cr",
+      "input": "",
+      "valid": false,
+      "code": "empty"
+    },
+    {
+      "validator": "vat",
+      "input": "310122393500003",
+      "valid": true
+    },
+    {
+      "validator": "vat",
+      "input": "300000000000003",
+      "valid": true
+    },
+    {
+      "validator": "vat",
+      "input": "399999999999993",
+      "valid": true
+    },
+    {
+      "validator": "vat",
+      "input": "٣١٠١٢٢٣٩٣٥٠٠٠٠٣",
+      "valid": true
+    },
+    {
+      "validator": "vat",
+      "input": "410122393500003",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "vat",
+      "input": "310122393500004",
+      "valid": false,
+      "code": "invalid-suffix"
+    },
+    {
+      "validator": "vat",
+      "input": "31012239350003",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "vat",
+      "input": "3101223935000033",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "vat",
+      "input": "",
+      "valid": false,
+      "code": "empty"
+    },
+    {
+      "validator": "shortAddress",
+      "input": "RRRD2929",
+      "valid": true
+    },
+    {
+      "validator": "shortAddress",
+      "input": "RAGI2929",
+      "valid": true
+    },
+    {
+      "validator": "shortAddress",
+      "input": "rrrd 2929",
+      "valid": true
+    },
+    {
+      "validator": "shortAddress",
+      "input": "ABCD1234",
+      "valid": true
+    },
+    {
+      "validator": "shortAddress",
+      "input": "ZZZZ0001",
+      "valid": true
+    },
+    {
+      "validator": "shortAddress",
+      "input": "RRRD٢٩٢٩",
+      "valid": true
+    },
+    {
+      "validator": "shortAddress",
+      "input": "RRR2929",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "shortAddress",
+      "input": "RRRD29299",
+      "valid": false,
+      "code": "invalid-length"
+    },
+    {
+      "validator": "shortAddress",
+      "input": "2929RRRD",
+      "valid": false,
+      "code": "invalid-format"
+    },
+    {
+      "validator": "shortAddress",
+      "input": "RR1D2929",
+      "valid": false,
+      "code": "invalid-format"
+    },
+    {
+      "validator": "shortAddress",
+      "input": "",
+      "valid": false,
+      "code": "empty"
+    },
+    {
+      "validator": "id",
+      "input": "0012345678",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "cr",
+      "input": "0010123456",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "id",
+      "input": "1012345678",
+      "valid": true
+    },
+    {
+      "validator": "cr",
+      "input": "1010123456",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "2012345678",
+      "valid": true
+    },
+    {
+      "validator": "cr",
+      "input": "2010123456",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "3012345678",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "cr",
+      "input": "3010123456",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "4012345678",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "cr",
+      "input": "4010123456",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "5012345678",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "cr",
+      "input": "5010123456",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "6012345678",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "cr",
+      "input": "6010123456",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "7012345678",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "cr",
+      "input": "7010123456",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "8012345678",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "cr",
+      "input": "8010123456",
+      "valid": true
+    },
+    {
+      "validator": "id",
+      "input": "9012345678",
+      "valid": false,
+      "code": "invalid-prefix"
+    },
+    {
+      "validator": "cr",
+      "input": "9010123456",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0501234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0511234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0521234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0531234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0541234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0551234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0561234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0571234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0581234567",
+      "valid": true
+    },
+    {
+      "validator": "mobile",
+      "input": "0591234567",
+      "valid": true
+    },
+    {
+      "validator": "shortAddress",
+      "input": "AAAA1234",
+      "valid": true
+    },
+    {
+      "validator": "shortAddress",
+      "input": "MNPQ1234",
+      "valid": true
+    },
+    {
+      "validator": "shortAddress",
+      "input": "WXYZ1234",
+      "valid": true
+    },
+    {
+      "validator": "shortAddress",
+      "input": "JEDD1234",
+      "valid": true
+    },
+    {
+      "validator": "shortAddress",
+      "input": "RUHD1234",
+      "valid": true
+    }
+  ]
+}

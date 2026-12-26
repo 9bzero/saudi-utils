@@ -1,7 +1,7 @@
 {
   "name": "saudi-utils",
-  "version": "0.1.0",
-  "description": "Zero-dependency TypeScript utilities for Saudi format validation and formatting: IBAN, mobile numbers, national identity/iqama, CR/VAT number formats, Hijri dates, Arabic numerals, and SAR currency.",
+  "version": "0.2.0",
+  "description": "Zero-dependency TypeScript utilities for Saudi format validation and formatting: IBAN (mod-97), mobile numbers, national identity/iqama, CR/VAT shapes, National Address short address, detailed error reasons, masking, Hijri dates, Arabic numerals and text normalisation, and SAR currency. Format checks only \u2014 no network calls.",
   "type": "module",
   "license": "MIT",
   "author": "s (https://github.com/9bzero)",
@@ -22,7 +22,10 @@
     "iqama",
     "national-id",
     "local-first",
-    "developer-tools"
+    "developer-tools",
+    "national-address",
+    "short-address",
+    "masking"
   ],
   "engines": {
     "node": ">=18"
@@ -43,7 +46,9 @@
     "dist",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "benchmark",
+    "docs"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -53,7 +58,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prepublishOnly": "npm run build && npm test"
+    "prepublishOnly": "npm run build && npm test",
+    "benchmark": "npm run build && node benchmark/run.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

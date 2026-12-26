@@ -1,0 +1,37 @@
+{
+  "cases": 110,
+  "exactMatches": 110,
+  "truePositives": 62,
+  "trueNegatives": 48,
+  "falsePositives": 0,
+  "falseNegatives": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "byValidator": {
+    "iban": {
+      "cases": 17,
+      "exact": 17
+    },
+    "mobile": {
+      "cases": 26,
+      "exact": 26
+    },
+    "id": {
+      "cases": 22,
+      "exact": 22
+    },
+    "cr": {
+      "cases": 20,
+      "exact": 20
+    },
+    "vat": {
+      "cases": 9,
+      "exact": 9
+    },
+    "shortAddress": {
+      "cases": 16,
+      "exact": 16
+    }
+  }
+}
