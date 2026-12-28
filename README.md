@@ -1,9 +1,8 @@
-# Is this Saudi identifier shaped correctly?
+# saudi-utils
 
 [![CI](https://github.com/9bzero/saudi-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/9bzero/saudi-utils/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/9bzero/saudi-utils)](https://github.com/9bzero/saudi-utils/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Zero-dependency TypeScript utilities for the Saudi formats every
-local product ends up re-implementing** — IBAN, mobile numbers,
+**Zero-dependency TypeScript utilities for common Saudi formats** — IBAN, mobile numbers,
 national identity / iqama, Commercial Registration and VAT shapes,
 National Address short address, Hijri (Umm al-Qura) dates, Arabic
 numerals and text normalisation, and SAR currency formatting. With
@@ -13,7 +12,7 @@ detailed error reasons for forms and masking helpers for logs.
 
 - **Arabic-digit friendly:** `٠٥٥ ١٢٣ ٤٥٦٧` normalises to
   `+966551234567`; spaces, hyphens and `+966`/`00966` forms accepted.
-- **Reasons, not just red borders:** `validateSaudiIbanDetailed()`
+- **Error reasons:** `validateSaudiIbanDetailed()`
   distinguishes a checksum typo from a wrong country or length, with
   a machine-readable `code` for your form messages.
 - **Local-first:** no network calls, no data collection, tree-shakeable
@@ -28,7 +27,7 @@ detailed error reasons for forms and masking helpers for logs.
 **[Try it in your browser](https://9bzero.github.io/saudi-utils/)** —
 every function runs locally in the page; nothing is uploaded.
 
-## 10-second demo
+## Example
 
 ```bash
 git clone https://github.com/9bzero/saudi-utils.git
@@ -43,7 +42,7 @@ npm run benchmark         # labeled corpus, see below
 > or vendor `dist/` after `npm run build`, until a scoped package is
 > published.
 
-## Evidence, not adjectives
+## Benchmark
 
 | Check | Published result |
 | --- | ---: |
@@ -170,7 +169,7 @@ Arabic normalisation is deterministic local string processing — useful
 as a search/dedup key or preprocessing before embeddings/LLM prompts.
 It is lossy by design: keep the original text for display.
 
-### Honest limits
+### Limits
 
 - **Identity / iqama numbers:** only the 10-digit shape and the
   leading `1` (citizen) / `2` (resident) convention are checked; no
@@ -232,8 +231,6 @@ npm run build:playground
 [MIT](LICENSE)
 
 ## Related tools
-
-Part of a small local-first toolkit for Arabic AI workflows:
 
 - [arabic-prompt-check](https://github.com/9bzero/arabic-prompt-check) — lint Arabic prompts before they reach a model.
 - [ai-output-validator](https://github.com/9bzero/ai-output-validator) — validate structured model output and flag leaks.
